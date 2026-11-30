@@ -83,87 +83,105 @@ class ProfilePage extends StatelessWidget {
                       }),
                     ],
                   ),
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 24),
                   Column(
+                    spacing: 8,
                     children: [
-                      Stack(
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.all(3),
-                            decoration: const BoxDecoration(
-                              color: Colors.white,
-                              shape: BoxShape.circle,
-                            ),
-                            child: ClipOval(
-                              child: Image.asset(
-                                'images/buoi_4/avatar.png',
-                                width: 122,
-                                height: 122,
-                                fit: BoxFit.cover,
-                                semanticLabel: 'Alex Rivers',
-                              ),
-                            ),
-                          ),
-                          Positioned(
-                            right: 0,
-                            bottom: 0,
-                            child: Container(
-                              width: 32,
-                              height: 32,
+                      SizedBox.square(
+                        dimension: 140,
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            DecoratedBox(
                               decoration: BoxDecoration(
-                                color: const Color(0xFF0284C7),
+                                color: Colors.white,
                                 shape: BoxShape.circle,
-                                border: Border.all(
-                                  color: Colors.white,
-                                  width: 3,
+                                border: Border.all(color: line, width: 3),
+                              ),
+                              child: Center(
+                                child: ClipOval(
+                                  child: Image.asset(
+                                    'images/buoi_4/avatar.png',
+                                    width: 128,
+                                    height: 128,
+                                    fit: BoxFit.cover,
+                                    semanticLabel: 'Alex Rivers',
+                                  ),
                                 ),
                               ),
-                              child: const Icon(
-                                Icons.check,
-                                color: Colors.white,
-                                size: 16,
-                                semanticLabel: 'Verified',
+                            ),
+                            Positioned(
+                              right: 6,
+                              bottom: 6,
+                              child: Container(
+                                width: 32,
+                                height: 32,
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFF0284C7),
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                    color: Colors.white,
+                                    width: 3,
+                                  ),
+                                ),
+                                child: const Icon(
+                                  Icons.check,
+                                  color: Colors.white,
+                                  size: 16,
+                                  semanticLabel: 'Verified',
+                                ),
                               ),
                             ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(
+                        height: 29,
+                        child: Text(
+                          'Alex Rivers',
+                          style: TextStyle(
+                            color: ink,
+                            fontSize: 24,
+                            height: 29 / 24,
+                            fontWeight: FontWeight.w800,
                           ),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
-                      const Text(
-                        'Alex Rivers',
-                        style: TextStyle(
-                          color: ink,
-                          fontSize: 24,
-                          fontWeight: FontWeight.w800,
                         ),
                       ),
-                      const SizedBox(height: 2),
-                      const Text(
-                        'Lead Mobile Engineer',
-                        style: TextStyle(color: muted, fontSize: 15),
+                      const SizedBox(
+                        height: 18,
+                        child: Text(
+                          'Lead Mobile Engineer',
+                          style: TextStyle(
+                            color: Color(0xFF64748B),
+                            fontSize: 15,
+                            height: 18 / 15,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
                       ),
-                      const SizedBox(height: 8),
                       Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 13,
-                          vertical: 6,
-                        ),
+                        width: 134,
+                        height: 30,
                         decoration: BoxDecoration(
                           color: const Color(0xFFF1F5F9),
                           border: Border.all(color: line),
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: const Row(
-                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Icon(Icons.location_on, color: muted, size: 14),
                             SizedBox(width: 5),
-                            Text(
-                              'Tokyo, Japan',
-                              style: TextStyle(
-                                color: muted,
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
+                            Flexible(
+                              child: Text(
+                                'Tokyo, Japan',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: muted,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                           ],
@@ -173,16 +191,16 @@ class ProfilePage extends StatelessWidget {
                   ),
                   const SizedBox(height: 24),
                   Container(
-                    height: 76,
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    height: 78,
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
                       boxShadow: const [
                         BoxShadow(
                           color: Color(0x0E0F172A),
-                          blurRadius: 16,
-                          offset: Offset(0, 6),
+                          blurRadius: 18,
+                          offset: Offset(0, 8),
                         ),
                       ],
                     ),
@@ -190,12 +208,12 @@ class ProfilePage extends StatelessWidget {
                       children: [
                         Expanded(child: _ProfileStat('148', 'Projects')),
                         SizedBox(
-                          height: 34,
+                          height: 28,
                           child: VerticalDivider(width: 1, color: line),
                         ),
                         Expanded(child: _ProfileStat('9 Yrs', 'Experience')),
                         SizedBox(
-                          height: 34,
+                          height: 28,
                           child: VerticalDivider(width: 1, color: line),
                         ),
                         Expanded(child: _ProfileStat('4.9', 'Rating')),
@@ -204,7 +222,7 @@ class ProfilePage extends StatelessWidget {
                   ),
                   const SizedBox(height: 24),
                   _heading('About Me'),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 8),
                   const Text(
                     'Passionate Lead Mobile Engineer specialized in Flutter, Dart, and building '
                     'high-performance cross-platform applications. Focused on elegant architecture, '
@@ -221,30 +239,35 @@ class ProfilePage extends StatelessWidget {
                       _SkillPill(
                         Icons.flutter_dash,
                         'Flutter',
+                        92,
                         Color(0xFFE0F2FE),
                         Color(0xFF0369A1),
                       ),
                       _SkillPill(
                         Icons.code,
                         'Dart',
+                        78,
                         Color(0xFFDCFCE7),
                         Color(0xFF15803D),
                       ),
                       _SkillPill(
                         Icons.layers,
                         'Clean Arch',
+                        120,
                         Color(0xFFFFE4E6),
                         Color(0xFFBE123C),
                       ),
                       _SkillPill(
                         Icons.design_services,
                         'UI/UX',
+                        87,
                         Color(0xFFF3E8FF),
                         Color(0xFF7E22CE),
                       ),
                       _SkillPill(
                         Icons.local_fire_department,
                         'Firebase',
+                        105,
                         Color(0xFFFEF3C7),
                         Color(0xFFB45309),
                       ),
@@ -272,50 +295,71 @@ class ProfilePage extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 30),
-                  Material(
-                    color: Colors.white,
-                    clipBehavior: Clip.antiAlias,
-                    shape: RoundedRectangleBorder(
+                  const SizedBox(height: 7),
+                  const SizedBox(height: 24),
+                  DecoratedBox(
+                    decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(20),
-                      side: const BorderSide(color: line),
-                    ),
-                    child: Column(
-                      children: [
-                        _contactRow(
-                          Icons.alternate_email,
-                          'Contact Information',
-                          bold: true,
-                          onTap: () {
-                            showDialog<void>(
-                              context: context,
-                              builder: (context) => AlertDialog(
-                                title: const Text('Contact Information'),
-                                content: const SelectableText('$email\n$phone'),
-                                actions: [
-                                  TextButton(
-                                    onPressed: () =>
-                                        Navigator.of(context).pop(),
-                                    child: const Text('Close'),
-                                  ),
-                                ],
-                              ),
-                            );
-                          },
-                        ),
-                        const Divider(height: 1, color: Color(0xFFF1F5F9)),
-                        _contactRow(
-                          Icons.email,
-                          email,
-                          onTap: () => _copy(context, email),
-                        ),
-                        const Divider(height: 1, color: Color(0xFFF1F5F9)),
-                        _contactRow(
-                          Icons.phone,
-                          phone,
-                          onTap: () => _copy(context, phone),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Color(0x0E0F172A),
+                          offset: Offset(0, 4),
+                          blurRadius: 12,
                         ),
                       ],
+                    ),
+                    child: Material(
+                      color: Colors.white,
+                      clipBehavior: Clip.antiAlias,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20),
+                        side: const BorderSide(color: line),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 1,
+                          vertical: 2,
+                        ),
+                        child: Column(
+                          children: [
+                            _contactRow(
+                              Icons.alternate_email,
+                              'Contact Information',
+                              bold: true,
+                              onTap: () {
+                                showDialog<void>(
+                                  context: context,
+                                  builder: (context) => AlertDialog(
+                                    title: const Text('Contact Information'),
+                                    content: const SelectableText(
+                                      '$email\n$phone',
+                                    ),
+                                    actions: [
+                                      TextButton(
+                                        onPressed: () =>
+                                            Navigator.of(context).pop(),
+                                        child: const Text('Close'),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              },
+                            ),
+                            const Divider(height: 1, color: Color(0xFFF1F5F9)),
+                            _contactRow(
+                              Icons.email,
+                              email,
+                              onTap: () => _copy(context, email),
+                            ),
+                            const Divider(height: 1, color: Color(0xFFF1F5F9)),
+                            _contactRow(
+                              Icons.phone,
+                              phone,
+                              onTap: () => _copy(context, phone),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   ),
                 ],
@@ -346,12 +390,16 @@ class ProfilePage extends StatelessWidget {
     );
   }
 
-  Widget _heading(String title) => Text(
-    title,
-    style: const TextStyle(
-      color: ink,
-      fontSize: 17,
-      fontWeight: FontWeight.w700,
+  Widget _heading(String title) => SizedBox(
+    height: 21,
+    child: Text(
+      title,
+      style: const TextStyle(
+        color: ink,
+        fontSize: 17,
+        height: 21 / 17,
+        fontWeight: FontWeight.w700,
+      ),
     ),
   );
 
@@ -407,6 +455,8 @@ class _ProfileStat extends StatelessWidget {
       children: [
         Text(
           value,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: const TextStyle(
             color: ProfilePage.ink,
             fontSize: 20,
@@ -416,6 +466,8 @@ class _ProfileStat extends StatelessWidget {
         const SizedBox(height: 2),
         Text(
           label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: const TextStyle(color: ProfilePage.muted, fontSize: 12),
         ),
       ],
@@ -424,16 +476,25 @@ class _ProfileStat extends StatelessWidget {
 }
 
 class _SkillPill extends StatelessWidget {
-  const _SkillPill(this.icon, this.label, this.background, this.foreground);
+  const _SkillPill(
+    this.icon,
+    this.label,
+    this.width,
+    this.background,
+    this.foreground,
+  );
   final IconData icon;
   final String label;
+  final double width;
   final Color background;
   final Color foreground;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+      width: width,
+      height: 32,
+      alignment: Alignment.center,
       decoration: BoxDecoration(
         color: background,
         borderRadius: BorderRadius.circular(20),
@@ -443,12 +504,16 @@ class _SkillPill extends StatelessWidget {
         children: [
           Icon(icon, color: foreground, size: 16),
           const SizedBox(width: 6),
-          Text(
-            label,
-            style: TextStyle(
-              color: foreground,
-              fontSize: 13,
-              fontWeight: FontWeight.w700,
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: foreground,
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
         ],
@@ -465,50 +530,53 @@ class _ProjectCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: const BorderSide(color: ProfilePage.line),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Image.asset(
-            'images/buoi_4/$image',
-            height: 86,
-            fit: BoxFit.cover,
-            semanticLabel: title,
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(10, 7, 10, 13),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: ProfilePage.ink,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                Text(
-                  subtitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: ProfilePage.muted,
-                    fontSize: 12,
-                  ),
-                ),
-              ],
+    return SizedBox(
+      height: 145,
+      child: Material(
+        color: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: const BorderSide(color: ProfilePage.line),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Image.asset(
+              'images/buoi_4/$image',
+              height: 85,
+              fit: BoxFit.cover,
+              semanticLabel: title,
             ),
-          ),
-        ],
+            Padding(
+              padding: const EdgeInsets.all(10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: ProfilePage.ink,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Text(
+                    subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: ProfilePage.muted,
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
